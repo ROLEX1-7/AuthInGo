@@ -1,26 +1,33 @@
 package main
 
-import("fmt"
+import (
+	"AuthInGo/app"
+	"AuthInGo/config/env"
+	"fmt"
 	"net/http"
-"AuthInGo/app")
-	
+	// "github.com/joho/godotenv"
+	// "os"
+	// "log"
+)
 
-
-func hello(w http.ResponseWriter , req *http.Request){
-	fmt.Println("hello api ");
+func hello(w http.ResponseWriter, req *http.Request) {
+	fmt.Println("hello api ")
 }
 
-func main(){
+func main() {
 
 	// http.HandleFunc("/hello" , hello);
 	// fmt.Println("Server listening on http://localhost:8090")
 
 	// http.ListenAndServe(":8090", nil);
 
-	cfg := app.NewConfig(":8090");
+	//    PORT := os.Getenv();
+	config.Load()
 
-	app := app.NewApplication(cfg);
+	cfg := app.NewConfig()
 
-	app.Run();
+	app := app.NewApplication(cfg)
+
+	app.Run()
 
 }
